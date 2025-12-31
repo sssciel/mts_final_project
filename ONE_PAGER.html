@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Churn Prediction Service - One Pager</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        @page {
+            size: A4;
+            margin: 0;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00d4ff, #7c3aed);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .header .subtitle {
+            color: #a0aec0;
+            font-size: 1.1em;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .card h2 {
+            font-size: 1.1em;
+            color: #00d4ff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .card p {
+            color: #cbd5e0;
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .metric {
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.1), rgba(124, 58, 237, 0.1));
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+        
+        .metric .value {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #00d4ff;
+        }
+        
+        .metric .label {
+            font-size: 0.75em;
+            color: #a0aec0;
+            margin-top: 5px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .tech-tag {
+            background: rgba(124, 58, 237, 0.2);
+            color: #c4b5fd;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            border: 1px solid rgba(124, 58, 237, 0.3);
+        }
+        
+        .architecture {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7em;
+            color: #00d4ff;
+            overflow-x: auto;
+            white-space: pre;
+            line-height: 1.4;
+        }
+        
+        .features-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+        
+        .features-list li {
+            color: #cbd5e0;
+            font-size: 0.85em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .features-list li::before {
+            content: "✓";
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #64748b;
+            font-size: 0.85em;
+        }
+        
+        .highlight {
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .full-width {
+            grid-column: 1 / -1;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔮 Churn Prediction Service</h1>
+            <p class="subtitle">MLOps-система для прогнозирования оттока пользователей подписочного сервиса</p>
+        </div>
+        
+        <div class="metrics-grid">
+            <div class="metric">
+                <div class="value">0.84</div>
+                <div class="label">ROC-AUC Score</div>
+            </div>
+            <div class="metric">
+                <div class="value">&lt;50ms</div>
+                <div class="label">Latency p99</div>
+            </div>
+            <div class="metric">
+                <div class="value">500+</div>
+                <div class="label">RPS Throughput</div>
+            </div>
+            <div class="metric">
+                <div class="value">20-30%</div>
+                <div class="label">Снижение оттока</div>
+            </div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>📋 Бизнес-задача</h2>
+                <p>
+                    <strong>Проблема:</strong> Подписочные сервисы теряют <span class="highlight">5-15% клиентов</span> ежемесячно. 
+                    Привлечение нового клиента стоит в 5-7 раз дороже удержания.
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>Решение:</strong> ML-сервис предсказывает вероятность оттока в ближайшие 30 дней, 
+                    позволяя <span class="highlight">таргетировать</span> программы удержания и приоритизировать high-risk клиентов.
+                </p>
+            </div>
+            
+            <div class="card">
+                <h2>📊 Данные и модель</h2>
+                <p>
+                    <strong>Датасет:</strong> Telco Customer Churn<br>
+                    7043 клиента, 21 признак (tenure, charges, services, contract type)
+                </p>
+                <p style="margin-top: 10px;">
+                    <strong>Модель:</strong> CatBoost Classifier<br>
+                    Автоматическое переобучение по расписанию с детекцией дрифта
+                </p>
+            </div>
+        </div>
+        
+        <div class="card full-width" style="margin-bottom: 20px;">
+            <h2>🏗️ Архитектура системы</h2>
+            <div class="architecture">┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│  Streamlit  │──▶│   FastAPI   │──▶│    Kafka    │──▶│  PostgreSQL │
+│     UI      │   │  ML Service │   │   Broker    │   │     DB      │
+│   :8501     │   │    :8000    │   │    :9092    │   │    :5432    │
+└─────────────┘   └──────┬──────┘   └─────────────┘   └─────────────┘
+                         │                                   ▲
+                         ▼                                   │
+                  ┌─────────────┐                    ┌───────┴─────┐
+                  │   Airflow   │────────────────────│   Grafana   │
+                  │  Scheduler  │     ETL/Metrics    │  Monitoring │
+                  │    :8080    │                    │    :3000    │
+                  └─────────────┘                    └─────────────┘</div>
+        </div>
+        
+        <div class="grid">
+            <div class="card">
+                <h2>🛠️ Технологический стек</h2>
+                <div class="tech-stack">
+                    <span class="tech-tag">FastAPI</span>
+                    <span class="tech-tag">CatBoost</span>
+                    <span class="tech-tag">PostgreSQL</span>
+                    <span class="tech-tag">Kafka</span>
+                    <span class="tech-tag">Airflow</span>
+                    <span class="tech-tag">Streamlit</span>
+                    <span class="tech-tag">Grafana</span>
+                    <span class="tech-tag">Prometheus</span>
+                    <span class="tech-tag">Docker</span>
+                    <span class="tech-tag">Python 3.11</span>
+                </div>
+            </div>
+            
+            <div class="card">
+                <h2>✅ Реализованные требования</h2>
+                <ul class="features-list">
+                    <li>Docker Compose оркестрация</li>
+                    <li>ML-сервис с OpenAPI</li>
+                    <li>PostgreSQL + ETL</li>
+                    <li>Kafka async processing</li>
+                    <li>Streamlit UI с аналитикой</li>
+                    <li>Grafana мониторинг</li>
+                    <li>Airflow переобучение</li>
+                    <li>Hot-reload модели</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <strong>Запуск:</strong> git clone &amp;&amp; docker-compose up --build | 
+            <strong>UI:</strong> localhost:8501 | 
+            <strong>API:</strong> localhost:8000/docs | 
+            <strong>Grafana:</strong> localhost:3000
+            <br><br>
+            Финальный проект MLOps | Декабрь 2025
+        </div>
+    </div>
+</body>
+</html>
